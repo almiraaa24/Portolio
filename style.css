@@ -1,0 +1,603 @@
+:root {
+    --bg: #050505;
+    --neon: #00f2ff;
+    --glass: rgba(255, 255, 255, 0.05);
+    --font-main: 'Poppins', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg); /* Warna utama dasar */
+    color: white;
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Background Particles */
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: -1;
+    background: var(--bg); /* Menyamakan background canvas */
+}
+
+/* Navigation */
+nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 10%;
+    position: fixed;
+    width: 100%;
+    z-index: 100;
+}
+
+.logo { font-weight: 900; letter-spacing: 2px; }
+.logo span { color: var(--neon); }
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin-left: 30px;
+    font-size: 0.9rem;
+    transition: 0.3s;
+}
+
+.nav-links a:hover { 
+    color: var(--neon); 
+    text-shadow: 0 0 10px var(--neon); 
+}
+
+/* --- HERO SECTION --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10%;
+    background: transparent; /* Dibuat transparan agar menyatu dengan body */
+}
+
+.hero-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    max-width: 1200px;
+    gap: 50px;
+}
+
+.hero-content {
+    flex: 1.2;
+    text-align: left;
+}
+
+.glow-text {
+    font-size: clamp(3rem, 8vw, 5rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: transparent;
+    -webkit-text-stroke: 1px white;
+    transition: 0.5s;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    text-shadow: 0 0 15px rgba(0, 242, 255, 0.3);
+}
+
+.glow-text:hover {
+    color: var(--neon);
+    -webkit-text-stroke: 1px var(--neon);
+    text-shadow: 0 0 30px var(--neon);
+}
+
+.hero-content p {
+    font-size: 1.1rem;
+    opacity: 0.8;
+    max-width: 450px;
+    color: #ccc;
+}
+
+/* Hero Image Container (Blob) */
+.hero-image {
+    flex: 0.8;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.img-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+}
+
+#animateImg {
+    width: 100%;
+    max-width: 420px;
+    height: auto;
+    aspect-ratio: 1/1;
+    object-fit: cover;
+    cursor: pointer;
+    background: transparent;
+    
+    /* Stroke Menyala di Frame Blob */
+    border: 4px solid var(--neon); 
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.5), 
+                inset 0 0 10px rgba(0, 242, 255, 0.3);
+
+    border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    animation: waveMovement 8s ease-in-out infinite;
+    transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                border-color 0.3s, 
+                box-shadow 0.3s;
+}
+
+@keyframes waveMovement {
+    0%, 100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+    25% { border-radius: 45% 55% 50% 50% / 50% 60% 40% 50%; }
+    50% { border-radius: 30% 70% 70% 30% / 40% 50% 60% 70%; }
+    75% { border-radius: 55% 45% 40% 60% / 70% 40% 30% 60%; }
+}
+
+.active-animation {
+    transform: scale(1.08) rotate(3deg);
+    animation: waveMovement 4s ease-in-out infinite !important;
+    border-color: #fff; /* Berubah jadi putih saat diklik agar kontras */
+    box-shadow: 0 0 30px var(--neon), 
+                0 0 60px rgba(0, 242, 255, 0.4),
+                inset 0 0 20px #fff;
+}
+
+/* --- SECTIONS LAINNYA --- */
+.section { padding: 100px 10%; }
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 50px;
+    border-left: 5px solid var(--neon);
+    padding-left: 20px;
+}
+
+.glass-card {
+    background: var(--glass);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.project-card {
+    background: var(--glass);
+    padding: 20px;
+    border-radius: 20px;
+    transition: 0.4s;
+    border: 1px solid transparent;
+}
+
+.project-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    border-color: var(--neon);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+}
+
+.card-img {
+    height: 200px;
+    background: #222;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.tools-container { display: flex; flex-wrap: wrap; gap: 15px; }
+
+.tool-tag {
+    padding: 10px 25px;
+    background: var(--neon);
+    color: black;
+    font-weight: bold;
+    border-radius: 50px;
+    animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+footer { text-align: center; padding: 50px; opacity: 0.5; }
+
+/* Mobile Responsive Fix */
+@media (max-width: 968px) {
+    .hero-wrapper {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding-top: 100px;
+    }
+    .hero-content { text-align: center; }
+    .hero-content p { margin: 0 auto; }
+}
+
+.tools-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center; /* Membuat tag ke tengah */
+}
+
+.tool-tag {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Jarak antara logo dan teks */
+    padding: 12px 25px;
+    background: var(--glass);
+    color: white; /* Ganti ke white agar kontras dengan bg dark */
+    font-weight: 500;
+    border-radius: 50px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: 0.3s ease;
+    animation: float 3s infinite ease-in-out;
+    backdrop-filter: blur(5px);
+}
+
+.tool-tag img {
+    width: 24px;  /* Ukuran logo */
+    height: 24px;
+    object-fit: contain;
+}
+
+.tool-tag:hover {
+    background: var(--neon);
+    color: black;
+    transform: translateY(-5px);
+    border-color: var(--neon);
+    box-shadow: 0 0 20px var(--neon);
+}
+
+/* Hover khusus untuk gambar agar tidak ikutan invert warna jika tidak perlu */
+.tool-tag:hover img {
+    filter: brightness(0); /* Membuat logo jadi hitam saat tag jadi warna neon */
+}
+/* Pastikan grid punya jarak yang cukup */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Kotak Sertifikat */
+.cert-card {
+    background: var(--glass);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden; /* Penting agar gambar tidak keluar dari rounded corner */
+    transition: 0.3s ease;
+    cursor: pointer;
+}
+
+/* Frame Gambar */
+.card-img-wrapper {
+    width: 100%;
+    height: 180px; /* Tinggi kotak gambar */
+    overflow: hidden;
+    background: #000;
+}
+
+/* Gambar di dalam Frame */
+.cert-img-tag {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Biar gambar tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+.cert-card:hover .cert-img-tag {
+    transform: scale(1.1); /* Efek zoom saat hover */
+}
+
+.cert-card:hover {
+    border-color: var(--neon);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.2);
+}
+/* --- STYLE KARTU SERTIFIKAT --- */
+.cert-card {
+    background: var(--glass);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.card-img-wrapper {
+    width: 100%;
+    height: 200px; /* Tinggi frame gambar */
+    overflow: hidden;
+    background: #111;
+}
+
+.cert-img-tag {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Biar gambar proporsional/tidak gepeng */
+    transition: transform 0.5s ease;
+}
+
+.cert-card:hover {
+    border-color: var(--neon);
+    transform: translateY(-8px);
+    box-shadow: 0 10px 30px rgba(0, 242, 255, 0.2);
+}
+
+.cert-card:hover .cert-img-tag {
+    transform: scale(1.1);
+}
+
+/* --- STYLE MODAL (POP-UP) --- */
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 9999;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+}
+
+.modal-content {
+    margin: auto;
+    display: block;
+    width: auto;
+    max-width: 90%;
+    max-height: 80vh;
+    border-radius: 10px;
+    border: 2px solid var(--neon);
+    box-shadow: 0 0 50px rgba(0, 242, 255, 0.5);
+    position: relative;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: zoomEffect 0.3s ease;
+}
+
+.close-modal {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 10001;
+}
+
+.close-modal:hover {
+    color: var(--neon);
+    transform: scale(1.2);
+}
+
+@keyframes zoomEffect {
+    from { transform: translateY(-50%) scale(0.7); opacity: 0; }
+    to { transform: translateY(-50%) scale(1); opacity: 1; }
+}
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: #0d0d0d; /* Warna background gelap pekat */
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Navbar Styling */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 8%;
+    background: transparent;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: #30cfd0; /* Warna Tosca */
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #30cfd0;
+}
+
+.btn-follow {
+    padding: 8px 25px;
+    border: 2px solid #30cfd0;
+    background: transparent;
+    color: white;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* Hero Section */
+.hero {
+    height: 85vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+}
+
+.hero-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.intro {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.name {
+    font-size: 70px;
+    font-weight: 900;
+    line-height: 1.1;
+}
+
+.highlight {
+    color: #30cfd0;
+}
+
+.role {
+    font-size: 22px;
+    margin: 15px 0 30px 0;
+}
+
+.role span {
+    color: #30cfd0;
+    font-weight: 600;
+}
+
+/* Social Icons */
+.social-icons {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.social-icons a {
+    width: 45px;
+    height: 45px;
+    border: 1.5px solid #30cfd0;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-decoration: none;
+    transition: 0.4s;
+}
+
+.social-icons a:hover {
+    background: #30cfd0;
+    color: #000;
+    transform: translateY(-5px);
+}
+
+/* Button Download */
+.btn-download {
+    padding: 12px 30px;
+    background: transparent;
+    color: white;
+    border: 2px solid #30cfd0;
+    border-radius: 30px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-download:hover {
+    background: #30cfd0;
+    color: #000;
+}
+
+/* Hero Image & Blob Shape */
+.hero-image {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.blob-shape {
+    width: 400px;
+    height: 450px;
+    background: #30cfd0;
+    /* Membuat bentuk awan/tidak beraturan */
+    border-radius: 40% 60% 70% 30% / 40% 40% 60% 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    box-shadow: 0 0 50px rgba(48, 207, 208, 0.3);
+}
+
+.blob-shape img {
+    width: 90%;
+    height: auto;
+    object-fit: cover;
+    /* Membuat foto agak menonjol ke bawah atau menyatu dengan background */
+}
+
+/* Responsive untuk HP */
+@media (max-width: 768px) {
+    .hero-container {
+        flex-direction: column-reverse;
+        text-align: center;
+        margin-top: 50px;
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .name {
+        font-size: 45px;
+    }
+    
+    .blob-shape {
+        width: 280px;
+        height: 320px;
+        margin-bottom: 30px;
+    }
+    
+    .nav-links {
+        display: none; /* Sembunyikan menu di HP jika tidak ada toggle */
+    }
+}
+.name {
+    font-size: 60px; /* Ukuran bisa kamu sesuaikan */
+    font-weight: 900;
+    line-height: 1.1; /* Biar jarak antar baris atas dan bawah gak terlalu jauh */
+    color: white; /* Warna dasar teks (TUNGGA DEWI S) */
+    text-transform: uppercase; /* Biar otomatis huruf besar semua */
+}
+
+.highlight {
+    color: #30cfd0; /* Warna biru tosca untuk ALMIRA */
+}
